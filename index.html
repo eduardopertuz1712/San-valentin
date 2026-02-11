@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San valentin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <title>San valentin</title>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">💝</div>
+        <h1>Una pregunta importante...</h1>
+        <p class="question">Quieres ser mi San Valentín?</p>
+        
+        <div class="buttons">
+            <button id="btnSi">Sí ❤️</button>
+            <button id="btnNo">No 💔</button>
+        </div>
+
+        <div class="mensaje" id="mensaje">
+            <div class="emoji">🎉</div>
+            ¡Sabía que dirías que sí! ❤️
+            <div style="margin-top: 10px; font-size: 0.8em;">¡Eres increíble! 💕</div>
+        </div>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+        const mensaje = document.getElementById('mensaje');
+        const container = document.querySelector('.container');
+        
+        let escalaNo = 1;
+
+        // Cuando se hace clic en "No", el botón se hace más pequeño
+        btnNo.addEventListener('click', function() {
+            escalaNo -= 0.35;
+            
+            if (escalaNo <= 0.1) {
+                escalaNo = 0.1;
+                btnNo.textContent = '😢';
+            }
+            
+            btnNo.style.transform = `scale(${escalaNo})`;
+        });
+
+        // Cuando se hace clic en "Sí", muestra el mensaje
+        btnSi.addEventListener('click', function() {
+            // Ocultar los botones
+            document.querySelector('.buttons').style.display = 'none';
+            document.querySelector('.question').style.display = 'none';
+            
+            // Mostrar el mensaje
+            mensaje.classList.add('mostrar');
+        });
+    </script>
+</body>
+</html>
